@@ -4,6 +4,42 @@ This file is for Claude Code to pick up context when resuming work on this proje
 
 ---
 
+## 🔴 CRITICAL NEXT PRIORITY — Admin Interface + Database
+
+The app currently uses hardcoded scenarios in `lib/scenarios.ts`. The top priority for scaling is:
+
+### What to build
+1. **Database** — migrate scenarios out of the flat file into a real database so they can be managed without code changes
+2. **Admin UI** — a `/admin` section in this same Next.js app where a logged-in admin can create, edit, and delete scenarios via forms (no code required)
+3. **Auth** — protect the admin routes so only authorized users can access them
+
+### Why this matters
+Once built, a non-developer (flight instructor, curriculum designer) can add/edit scenarios and grading criteria independently. That is what makes this a real scalable product vs. a developer-only tool.
+
+### Recommended tech stack (all in one service)
+- **Supabase** — handles Postgres database + Auth + file storage (free tier, hosted)
+- Admin UI built as `/admin` pages in this existing Next.js app (no separate codebase)
+- Future real audio clips stored in Supabase Storage
+
+### Rough effort estimate
+| Feature | Effort |
+|---|---|
+| Add Supabase DB + migrate hardcoded scenarios | 1 day |
+| Admin login page | Half day |
+| Admin scenario editor (create/edit/delete forms) | 1–2 days |
+| TTS preview inside the editor | 2 hours |
+| User score history / leaderboard | 1 day |
+
+### Order of operations when resuming
+1. Set up Supabase project, get `SUPABASE_URL` and `SUPABASE_ANON_KEY`
+2. Create `scenarios` and `grading_criteria` tables in Supabase
+3. Seed them with the 5 existing hardcoded scenarios
+4. Replace `lib/scenarios.ts` reads with Supabase queries
+5. Build `/admin` login using Supabase Auth
+6. Build scenario editor forms under `/admin/scenarios`
+
+---
+
 ## What This Is
 
 A web-based Air Traffic Control (ATC) radio call training app. Users practice FAA standard radio phraseology by:
