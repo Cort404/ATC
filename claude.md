@@ -4,6 +4,23 @@ This file is for Claude Code to pick up context when resuming work on this proje
 
 ---
 
+## How to Run
+
+1. Press `Win + R`, type `cmd`, hit Enter
+2. Type the following commands:
+
+```cmd
+cd "C:\Godot Games\Traffic_Control"
+npm install
+npm run dev
+```
+
+3. Open **http://localhost:3000** in Chrome
+
+> `npm install` only needed the first time or after pulling new changes. After that, just `npm run dev`.
+
+---
+
 ## 🔴 CRITICAL NEXT PRIORITY — Admin Interface + Database
 
 The app currently uses hardcoded scenarios in `lib/scenarios.ts`. The top priority for scaling is:
